@@ -1118,6 +1118,7 @@ function renderHistory(){
 }
 
 /* SEND REQUEST TO ORVEX BACKEND */
+
 $("chatForm").addEventListener("submit",async event=>{
   event.preventDefault();
   if(isSending) return;
@@ -1130,15 +1131,11 @@ $("chatForm").addEventListener("submit",async event=>{
   const message = $("messageInput").value.trim();
   if(!message && !currentImage) return;
 
-  if((currentMode === "analyze_image" || currentMode === "edit_image") && !currentImage){
+  if(currentMode === "analyze_image" && !currentImage){
     addMessage("ai","Please attach an image first.");
     return;
   }
 
-  if(currentMode === "generate_image" && !message){
-    addMessage("ai","Please describe the image you want to generate.");
-    return;
-    }
   isSending = true;
   $("sendBtn").disabled = true;
   $("newChatBtn").disabled = true;
@@ -1215,7 +1212,7 @@ $("chatForm").addEventListener("submit",async event=>{
     currentImage = null;
     $("imageInput").value = "";
     $("filePreview").textContent = "";
-    }catch(error){
+  }catch(error){
     addMessage("ai","Error: " + error.message);
   }finally{
     isSending = false;
@@ -1224,6 +1221,7 @@ $("chatForm").addEventListener("submit",async event=>{
     $("sendBtn").textContent = "Send ↑";
   }
 });
+
 /* ORVEX INSTALL BUTTON */
 let deferredInstallPrompt = null;
 
