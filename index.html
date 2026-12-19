@@ -485,12 +485,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
 
     <div class="tools">
-      <button class="tool active" data-mode="chat"><span>✦</span>AI Chat</button>
-      <button class="tool" data-mode="web_search"><span>🌐</span>Web Search</button>
-      <button class="tool" data-mode="translate"><span>🌍</span>Translate</button>
-      <button class="tool" data-mode="analyze_image"><span>🖼️</span>Analyze Image</button>
-      <button class="tool" data-mode="generate_image"><span>🎨</span>Generate Image</button>
-      <button class="tool" data-mode="edit_image"><span>✨</span>Edit Image</button>
+  <button class="tool active" data-mode="chat">
+    <span>✦</span>AI Chat
+  </button>
+
+  <button class="tool" data-mode="web_search">
+    <span>🌐</span>Web Search
+  </button>
+
+  <button class="tool" data-mode="translate">
+    <span>🌍</span>Translation
+  </button>
+
+  <button class="tool" data-mode="analyze_image">
+    <span>🖼️</span>Analyze Image
+  </button>
     </div>
 
     <section class="history-panel">
@@ -575,9 +584,7 @@ const modeNames = {
   chat:"ORVEX AI Assistant",
   web_search:"ORVEX Web Search",
   translate:"ORVEX Translator",
-  analyze_image:"Image Analysis",
-  generate_image:"Image Generation",
-  edit_image:"Image Editing"
+  analyze_image:"Image Analysis"
 };
 
 function userChatsCollection(){
@@ -847,13 +854,11 @@ document.querySelectorAll(".tool").forEach(button=>{
     $("modeLabel").textContent = modeNames[currentMode];
 
     const placeholders = {
-      chat:"Message ORVEX AI...",
-      web_search:"What would you like ORVEX to search for?",
-      translate:"Enter the text you want to translate and the target language...",
-      analyze_image:"Attach an image and ask ORVEX to examine it...",
-      generate_image:"Describe the image you want ORVEX to create...",
-      edit_image:"Attach an image and describe the edits you want..."
-    };
+  chat:"Message ORVEX AI...",
+  web_search:"What would you like ORVEX to search for?",
+  translate:"Enter the text you want to translate and the target language...",
+  analyze_image:"Attach an image and ask ORVEX to examine it..."
+};
     $("messageInput").placeholder = placeholders[currentMode];
   });
 });
